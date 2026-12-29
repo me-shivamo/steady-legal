@@ -6,7 +6,7 @@
   const format = (n) => Math.round(n).toLocaleString('en-US');
 
   // Which launch site sent this visitor: steady.chat/?ref=peerlist
-  // Only the name is passed on to Google Play. Nothing is stored and nobody else is contacted.
+  // The name is passed on to Google Play, and count.js counts it.
   const ref = new URLSearchParams(location.search).get('ref');
   if (ref && /^[a-z0-9-]{1,40}$/i.test(ref)) {
     const from = encodeURIComponent(`utm_source=${ref.toLowerCase()}&utm_medium=launch`);
