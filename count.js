@@ -2,7 +2,7 @@
 // No cookies, and nothing is saved on the visitor's device. Each visit gets a random number that is
 // gone when the page closes, so two visits by the same person can't be connected.
 {
-  const TOKEN = ''; // The website's PostHog project token. It is meant to be public: it can only add counts.
+  const TOKEN = 'phc_tUHkwMtM5URsMHesk74jynNAtgnbSgzFvNfejKkvYGz7'; // The website's PostHog project token. It is meant to be public: it can only add counts.
   const ref = new URLSearchParams(location.search).get('ref')?.toLowerCase();
   const askedNotTo = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
   // Open steady.chat/?ref=me to look at the page without being counted.
