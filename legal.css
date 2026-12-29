@@ -1,0 +1,74 @@
+/* Shared stylesheet for every STEADY legal page.
+ *
+ * WHY THIS FILE EXISTS
+ * --------------------
+ * index.html, privacy.html, terms.html and delete-account.html each used to
+ * carry their own copy of an identical inline <style> block. Four copies of the
+ * same rules is three opportunities to drift, and that is exactly what happened:
+ * privacy.html was later edited on its own and ended up with different body
+ * text colour (#1a1a1a vs #1a2b3c), different link colour (#1a56db vs #1e6fd9),
+ * different heading sizes, underlined h2 rules the other pages don't have,
+ * bordered tables, more top padding — and, most visibly, `:root { color-scheme:
+ * light }` with the dark-mode block dropped entirely, so Privacy stayed white
+ * while Terms followed the system theme.
+ *
+ * One linked stylesheet makes that class of bug structurally impossible: the
+ * pages can no longer disagree, because there is only one set of rules.
+ *
+ * Superset by design — it keeps the shared house style AND the extra element
+ * styles privacy.html needs (tables, .note, h3, code), so no page loses
+ * anything it was using.
+ */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  color: #1a2b3c;
+  line-height: 1.6;
+}
+
+h1 { font-size: 1.7rem; margin-bottom: 4px; }
+h2 { font-size: 1.15rem; margin-top: 32px; }
+h3 { font-size: 1.05rem; margin-top: 1.4em; }
+
+.updated { color: #6b7b8c; font-size: 0.9rem; margin-bottom: 28px; }
+
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 0.3em; }
+
+a { color: #1e6fd9; }
+
+/* Tables — borderless with a light rule under each row, matching the
+ * understated look of the rest of the page rather than a full grid. */
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.92rem; }
+th, td {
+  text-align: left;
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid #dde5ed;
+  vertical-align: top;
+}
+
+/* Callout boxes. .box is used by delete-account.html, .note by privacy.html. */
+.box, .note {
+  background: #eef4fb;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+
+/* Follows the reader's OS setting. Deliberately NOT paired with a
+ * `color-scheme: light` lock — forcing light mode is what made Privacy the odd
+ * one out, and a legal page that ignores a dark-mode preference is just
+ * uncomfortable to read at night. */
+@media (prefers-color-scheme: dark) {
+  body { background: #101820; color: #e6edf3; }
+  .updated { color: #9aa8b5; }
+  a { color: #6cb2ff; }
+  th, td { border-bottom-color: #26343f; }
+  .box, .note { background: #16212b; }
+  code { background: #1c2731; }
+}
