@@ -1,27 +1,49 @@
 <!doctype html>
-<!-- data-store is the one switch on this page. Use "soon" until the Google Play page is public, then change it to "open". -->
-<html lang="en" data-store="soon">
+<!-- data-store: use "soon" until the Google Play page is public, then change it to "open".
+     data-headlines: the headlines being tested, which start once the store is open. Each visit gets one at random.
+     Use "a b" to test two, and one letter to stop testing and show everyone that line. -->
+<html lang="en" data-store="soon" data-headlines="a b c">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STEADY: AI Calorie Tracking</title>
-  <meta name="description" content="Are you eating the right amount? STEADY tracks your calories and protein against a daily target, whether you want to gain, lose or stay the same.">
+  <meta name="description" content="STEADY tracks your calories and protein against a daily target, whether you want to gain, lose or stay the same.">
   <link rel="canonical" href="https://steady.chat/">
   <meta name="theme-color" content="#EAE5DD">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://steady.chat/">
-  <meta property="og:title" content="Are you eating the right amount?">
+  <meta property="og:title" content="STEADY: AI Calorie Tracking">
   <meta property="og:description" content="STEADY tracks your calories and protein against a daily target, whether you want to gain, lose or stay the same.">
   <meta property="og:image" content="https://steady.chat/assets/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="STEADY’s three rings, part filled, above the words: Are you eating the right amount?">
+  <meta property="og:image:alt" content="STEADY’s three rings, part filled, above the words: AI Calorie Tracking. STEADY.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="home.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+  {
+    const LINES = {
+      a: ['right-amount', 'Are you eating', 'the right amount?'], // also in the page itself, for search engines and for no JavaScript
+      b: ['see-whats-left', 'Know what you’ve eaten.', 'See what’s left.'],
+      c: ['say-what-you-ate', 'Say what you ate.', 'It’s logged.'],
+    };
+    const page = document.documentElement;
+    const tested = page.dataset.store === 'open' ? page.dataset.headlines.split(' ') : ['a'];
+    // steady.chat/?line=b shows that line. count.js doesn't count those visits.
+    const asked = new URLSearchParams(location.search).get('line');
+    const [name, ...words] = LINES[Object.hasOwn(LINES, asked) ? asked : tested[Math.floor(Math.random() * tested.length)]];
+    page.dataset.headline = name;
+    page.dataset.test = tested.length > 1 ? tested.map((line) => LINES[line][0]).join(', ') : 'none';
+    page.classList.add('js', 'choosing'); // the headline stays invisible until the right words are in it
+    window.showHeadline = () => {
+      document.querySelector('h1').innerHTML = words.map((part) => `<span class="together">${part}</span>`).join(' ');
+      page.classList.remove('choosing');
+    };
+  }
+  </script>
   <script src="home.js" defer></script>
   <script src="join.js" defer></script>
   <script src="count.js" defer></script>
@@ -60,6 +82,7 @@
     <div class="wrap hero">
       <div class="hero-words">
         <h1><span class="together">Are you eating</span> <span class="together">the right amount?</span></h1>
+        <script>showHeadline()</script>
         <p class="lead">STEADY tracks your calories and protein against a daily target, whether you want to gain, lose or stay the same.</p>
         <div class="get" id="get">
           <div class="get-row"><a class="button if-open" href="https://play.google.com/store/apps/details?id=com.steadyapp.android&amp;referrer=utm_source%3Dsteady.chat%26utm_medium%3Dwebsite">Get STEADY on Google Play</a><a class="button if-soon no-js" href="mailto:hello@steady.chat?subject=Tell%20me%20when%20STEADY%20is%20out">Email me when it’s out</a><div class="qr"><img src="assets/google-play-qr.svg" width="117" height="117" alt="QR code for STEADY on Google Play"><span>Or scan with<br>your phone</span></div></div>
@@ -123,7 +146,7 @@
 
   <section class="wrap band">
     <div class="intro">
-      <h2><span class="together">Say what you ate.</span> <span class="together">It’s logged.</span></h2>
+      <h2><span class="together">Type it, say it</span> <span class="together">or take a photo.</span></h2>
       <p class="lead">No food list to search. Tell STEADY about a new meal once, in whichever way is quickest.</p>
     </div>
     <div class="ways">

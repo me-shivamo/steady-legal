@@ -5,13 +5,12 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const format = (n) => Math.round(n).toLocaleString('en-US');
 
-  // Which launch site sent this visitor: steady.chat/?ref=peerlist
-  // The name is passed on to Google Play, and count.js counts it.
+  // Play Console shows two names for each install: the source, which is the launch site that sent
+  // this visitor (steady.chat/?ref=peerlist), and the campaign, which is the headline they saw.
   const ref = new URLSearchParams(location.search).get('ref');
-  if (ref && /^[a-z0-9-]{1,40}$/i.test(ref)) {
-    const from = encodeURIComponent(`utm_source=${ref.toLowerCase()}&utm_medium=launch`);
-    for (const a of $$('a[href^="https://play.google.com/"]')) a.href = `${a.href.split('&referrer=')[0]}&referrer=${from}`;
-  }
+  const source = ref && /^[a-z0-9-]{1,40}$/i.test(ref) ? `utm_source=${ref.toLowerCase()}&utm_medium=launch` : 'utm_source=steady.chat&utm_medium=website';
+  const from = encodeURIComponent(`${source}&utm_campaign=${document.documentElement.dataset.headline}`);
+  for (const a of $$('a[href^="https://play.google.com/"]')) a.href = `${a.href.split('&referrer=')[0]}&referrer=${from}`;
 
   const setRings = (svg, [kcal, protein, meals]) => {
     const to = { cal: kcal / 2750, pro: protein / 105, meal: meals / 3 };

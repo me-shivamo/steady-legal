@@ -4,10 +4,12 @@
 // gone when the page closes, so two visits by the same person can't be connected.
 {
   const TOKEN = 'phc_tUHkwMtM5URsMHesk74jynNAtgnbSgzFvNfejKkvYGz7'; // The website's PostHog project token. It is meant to be public: it can only add counts.
-  const ref = new URLSearchParams(location.search).get('ref')?.toLowerCase();
+  const link = new URLSearchParams(location.search);
+  const ref = link.get('ref')?.toLowerCase();
+  const { dataset } = document.documentElement;
   const askedNotTo = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
-  // Open steady.chat/?ref=me to look at the page without being counted.
-  if (TOKEN && location.hostname === 'steady.chat' && !askedNotTo && !navigator.webdriver && ref !== 'me') {
+  // Open steady.chat/?ref=me to look at the page without being counted. A headline picked with ?line= isn't counted either.
+  if (TOKEN && location.hostname === 'steady.chat' && !askedNotTo && !navigator.webdriver && ref !== 'me' && !link.has('line')) {
     const visit = crypto.randomUUID();
     const send = (event) => fetch('https://us.i.posthog.com/i/v0/e/', {
       method: 'POST',
@@ -24,8 +26,9 @@
           $ip: '0.0.0.0', // PostHog saves the visitor's real address unless we send one, so we send a blank one
           $current_url: 'https://steady.chat/',
           came_from: ref?.match(/^[a-z0-9-]{1,40}$/)?.[0] ?? 'no tag',
-          headline: 'right-amount',
-          button: document.documentElement.dataset.store === 'open' ? 'google-play' : 'email-box',
+          headline: dataset.headline,
+          headline_test: dataset.test, // every line in the test, so a new test never mixes with an older one
+          button: dataset.store === 'open' ? 'google-play' : 'email-box',
         },
       }),
     }).catch(() => {});
