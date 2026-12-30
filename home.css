@@ -57,6 +57,8 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -.0
 
 /* One switch: data-store="soon" or "open" on <html>. */
 [data-store="soon"] .if-open, [data-store="open"] .if-soon { display: none; }
+/* The email box needs JavaScript. Without it, a link opens an email instead. */
+.js .no-js, html:not(.js) .join, .js[data-store="soon"] .get-row { display: none; }
 
 /* Header */
 .top { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
@@ -73,6 +75,24 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -.0
 .qr { display: none; align-items: center; gap: 12px; font-size: 15px; line-height: 20px; color: var(--muted); }
 .qr img { width: 117px; height: 117px; border-radius: 12px; }
 @media (min-width: 960px) { [data-store="open"] .qr { display: flex; } }
+
+/* The email box, shaped like the app's bar for logging a meal */
+.join { width: 100%; max-width: 440px; text-align: left; }
+.join label { display: block; margin-bottom: 8px; font-weight: 600; line-height: 24px; }
+.join-row { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1px var(--muted); }
+.join-input { flex: 1; width: 0; min-height: 48px; padding: 0 12px 0 20px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: inherit; }
+.join-input::placeholder { color: var(--muted); opacity: 1; }
+.join-button { min-width: 108px; min-height: 48px; padding: 8px 20px; }
+.join-error { font-size: 15px; line-height: 22px; font-weight: 600; }
+.join-error:not(:empty) { margin-top: 8px; }
+.join-done { padding: 16px 20px; border-radius: 16px; background: var(--card); box-shadow: var(--e1); line-height: 24px; }
+.join-done:focus { outline: none; }
+.join-address { font-weight: 600; overflow-wrap: anywhere; }
+.join-change { min-height: 44px; margin-bottom: -10px; padding: 0; border: 0; background: none; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.demo-join { width: 100%; max-width: 440px; display: grid; justify-items: center; gap: 12px; text-align: center; }
+/* On a wide screen the first box is right beside the app, so this one isn't needed. */
+@media (min-width: 948px) { .demo-join { display: none; } }
+
 .hero-app { flex: 1 1 340px; min-width: 0; max-width: 420px; margin: 0 auto; display: grid; justify-items: center; gap: 20px; }
 .caption { font-weight: 600; line-height: 24px; text-align: center; min-height: 24px; }
 

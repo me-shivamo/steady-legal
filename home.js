@@ -38,6 +38,7 @@
     $('#meals-check').toggleAttribute('hidden', !on);
     setRings($('.rings', app), on ? [1217, 45, 3] : [538, 23, 2]);
     caption.textContent = on ? 'Logged. One tap, that was it.' : 'Try it. Tap your usual lunch.';
+    if (on) $('#demo-join').hidden = false;
     (on ? undo : log).focus({ preventScroll: true });
     if (!on || still.matches) return count(on ? 1 : 0);
     const start = performance.now();
