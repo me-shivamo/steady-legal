@@ -23,7 +23,7 @@
           $ip: '0.0.0.0', // PostHog saves the visitor's real address unless we send one, so we send a blank one
           $current_url: 'https://steady.chat/',
           came_from: ref?.match(/^[a-z0-9-]{1,40}$/)?.[0] ?? 'no tag',
-          headline: 'still-not-gaining',
+          headline: 'lifted-and-ate',
           button: document.documentElement.dataset.store === 'open' ? 'google-play' : 'email',
         },
       }),
