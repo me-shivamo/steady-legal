@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="home.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="home.js" defer></script>
+  <script src="join.js" defer></script>
   <script src="count.js" defer></script>
 </head>
 <body id="top">
@@ -50,7 +51,7 @@
 <header class="deep">
   <div class="wrap top">
     <a class="home" href="#top" aria-label="STEADY, home"><svg width="36" height="36" fill="currentColor" aria-hidden="true"><use href="#mark"/></svg></a>
-    <nav aria-label="Main"><a href="#questions">Questions</a><a class="button button-small if-open" href="https://play.google.com/store/apps/details?id=com.steadyapp.android&amp;referrer=utm_source%3Dsteady.chat%26utm_medium%3Dwebsite">Get STEADY</a><a class="button button-small if-soon" href="mailto:hello@steady.chat?subject=Tell%20me%20when%20STEADY%20is%20out">Email me</a></nav>
+    <nav aria-label="Main"><a href="#questions">Questions</a><a class="button button-small if-open" href="https://play.google.com/store/apps/details?id=com.steadyapp.android&amp;referrer=utm_source%3Dsteady.chat%26utm_medium%3Dwebsite">Get STEADY</a><a class="button button-small if-soon join-link" href="#get">Email me</a></nav>
   </div>
 </header>
 
@@ -60,9 +61,17 @@
       <div class="hero-words">
         <h1><span class="together">You know what you lifted.</span> <span class="together">Do you know what you ate?</span></h1>
         <p class="lead">Training is one part. Eating the right amount is the other, and it’s easy to guess wrong. STEADY tracks your calories and protein, and shows what’s left to eat while there’s still time.</p>
-        <div class="get">
-          <div class="get-row"><a class="button if-open" href="https://play.google.com/store/apps/details?id=com.steadyapp.android&amp;referrer=utm_source%3Dsteady.chat%26utm_medium%3Dwebsite">Get STEADY on Google Play</a><a class="button if-soon" href="mailto:hello@steady.chat?subject=Tell%20me%20when%20STEADY%20is%20out">Email me when it’s out</a><div class="qr"><img src="assets/google-play-qr.svg" width="117" height="117" alt="QR code for STEADY on Google Play"><span>Or scan with<br>your phone</span></div></div>
-          <p class="small"><span class="if-open">Android. Free during launch. 18 and over.</span><span class="if-soon">Coming to Google Play. Android first.</span></p>
+        <div class="get" id="get">
+          <div class="get-row"><a class="button if-open" href="https://play.google.com/store/apps/details?id=com.steadyapp.android&amp;referrer=utm_source%3Dsteady.chat%26utm_medium%3Dwebsite">Get STEADY on Google Play</a><a class="button if-soon no-js" href="mailto:hello@steady.chat?subject=Tell%20me%20when%20STEADY%20is%20out">Email me when it’s out</a><div class="qr"><img src="assets/google-play-qr.svg" width="117" height="117" alt="QR code for STEADY on Google Play"><span>Or scan with<br>your phone</span></div></div>
+          <form class="join if-soon" novalidate>
+            <div class="join-ask">
+              <label for="email-1">Get an email when it’s out</label>
+              <div class="join-row"><input class="join-input" id="email-1" name="email" type="email" autocomplete="email" enterkeyhint="send" maxlength="254" placeholder="name@example.com" aria-describedby="email-1-error"><button class="button join-button">Tell me</button></div>
+              <p class="join-error" id="email-1-error" role="alert"></p>
+            </div>
+            <div class="join-done" tabindex="-1" hidden><p><b>You’re on the list.</b> We’ll email <span class="join-address"></span> when STEADY is out.</p><button class="join-change" type="button">Wrong address?</button></div>
+          </form>
+          <p class="small"><span class="if-open">Android. Free during launch. 18 and over.</span><span class="if-soon">For Android, 18 and over. One email when it’s out, nothing else. <a href="privacy.html#website">Privacy policy</a></span></p>
         </div>
       </div>
       <div class="hero-app">
@@ -97,6 +106,17 @@
           <div class="capture" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Say or type a meal</span><span class="mic"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span></div>
         </div>
         <p class="caption" id="caption" aria-live="polite"><noscript>One tap logs your usual lunch.</noscript></p>
+        <div class="demo-join if-soon" id="demo-join" hidden>
+          <form class="join if-soon" novalidate>
+            <div class="join-ask">
+              <label for="email-2">Get an email when it’s out</label>
+              <div class="join-row"><input class="join-input" id="email-2" name="email" type="email" autocomplete="email" enterkeyhint="send" maxlength="254" placeholder="name@example.com" aria-describedby="email-2-error"><button class="button join-button">Tell me</button></div>
+              <p class="join-error" id="email-2-error" role="alert"></p>
+            </div>
+            <div class="join-done" tabindex="-1" hidden><p><b>You’re on the list.</b> We’ll email <span class="join-address"></span> when STEADY is out.</p><button class="join-change" type="button">Wrong address?</button></div>
+          </form>
+          <p class="small">For Android, 18 and over. One email when it’s out, nothing else. <a href="privacy.html#website">Privacy policy</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -230,8 +250,16 @@
   <section class="deep">
     <div class="wrap end">
       <h2>What did you eat today?</h2>
-      <div><a class="button if-open" href="https://play.google.com/store/apps/details?id=com.steadyapp.android&amp;referrer=utm_source%3Dsteady.chat%26utm_medium%3Dwebsite">Get STEADY on Google Play</a><a class="button if-soon" href="mailto:hello@steady.chat?subject=Tell%20me%20when%20STEADY%20is%20out">Email me when it’s out</a></div>
-      <p class="small"><span class="if-open">Android. Free during launch. 18 and over.</span><span class="if-soon">Coming to Google Play. Android first.</span></p>
+      <div class="get-row"><a class="button if-open" href="https://play.google.com/store/apps/details?id=com.steadyapp.android&amp;referrer=utm_source%3Dsteady.chat%26utm_medium%3Dwebsite">Get STEADY on Google Play</a><a class="button if-soon no-js" href="mailto:hello@steady.chat?subject=Tell%20me%20when%20STEADY%20is%20out">Email me when it’s out</a></div>
+      <form class="join if-soon" novalidate>
+        <div class="join-ask">
+          <label for="email-3">Get an email when it’s out</label>
+          <div class="join-row"><input class="join-input" id="email-3" name="email" type="email" autocomplete="email" enterkeyhint="send" maxlength="254" placeholder="name@example.com" aria-describedby="email-3-error"><button class="button join-button">Tell me</button></div>
+          <p class="join-error" id="email-3-error" role="alert"></p>
+        </div>
+        <div class="join-done" tabindex="-1" hidden><p><b>You’re on the list.</b> We’ll email <span class="join-address"></span> when STEADY is out.</p><button class="join-change" type="button">Wrong address?</button></div>
+      </form>
+      <p class="small"><span class="if-open">Android. Free during launch. 18 and over.</span><span class="if-soon">For Android, 18 and over. One email when it’s out, nothing else. <a href="privacy.html#website">Privacy policy</a></span></p>
     </div>
   </section>
 </main>

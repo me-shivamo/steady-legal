@@ -1,4 +1,5 @@
-// Counts visits to this page and taps on its main button, using PostHog.
+// Counts visits to this page, taps on its main button and emails left in its box, using PostHog.
+// Only the count is sent, never the address.
 // No cookies, and nothing is saved on the visitor's device. Each visit gets a random number that is
 // gone when the page closes, so two visits by the same person can't be connected.
 {
@@ -24,7 +25,7 @@
           $current_url: 'https://steady.chat/',
           came_from: ref?.match(/^[a-z0-9-]{1,40}$/)?.[0] ?? 'no tag',
           headline: 'lifted-and-ate',
-          button: document.documentElement.dataset.store === 'open' ? 'google-play' : 'email',
+          button: document.documentElement.dataset.store === 'open' ? 'google-play' : 'email-box',
         },
       }),
     }).catch(() => {});
@@ -39,7 +40,8 @@
     countVisit();
 
     document.addEventListener('click', ({ target }) => {
-      if (target.closest('a.button')) send('main_button_tapped');
+      if (target.closest('a.button.if-open')) send('main_button_tapped');
     });
+    document.addEventListener('email-saved', () => send('email_saved'));
   }
 }
