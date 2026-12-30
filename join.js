@@ -1,8 +1,8 @@
 // The email box: someone leaves an address, and we write to them when STEADY is out.
 // The address goes to our own list and nowhere else. Nothing is saved on the visitor's device.
 {
-  const LIST = ''; // The list's address, like https://abcd.supabase.co
-  const KEY = ''; // The list's publishable key. It is meant to be public: it can only add an address.
+  const LIST = 'https://xfrwzwayibenskyoakmi.supabase.co'; // The app's Supabase project. The list is its waitlist table.
+  const KEY = 'sb_publishable_ZnJoDgPfkwFjme4N_36OLA_lo8c08qh'; // Its publishable key, which is meant to be public. It can add an address, but never read the list.
   const forms = [...document.querySelectorAll('.join')];
   const part = (form, name) => form.querySelector(`.join-${name}`);
 
